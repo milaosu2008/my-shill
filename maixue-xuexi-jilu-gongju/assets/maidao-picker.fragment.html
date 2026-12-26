@@ -1,0 +1,491 @@
+<div id="qh-md-root">
+  <h1>脉学学习记录工具 · 六位脉点判读</h1>
+  <p class="text-small text-muted">点按切换：—（未测）→ 有（搏动有力＝实）→ 无（摸不到＝虚）。浅层＝阳＝腑，深层＝阴＝脏。</p>
+
+  <div class="qh-hands">
+    <section class="qh-hand" aria-labelledby="qh-lh">
+      <h2 class="qh-hand-title" id="qh-lh">左手 · 寸关尺</h2>
+      <div class="qh-grid" id="qh-grid-L"></div>
+    </section>
+    <section class="qh-hand" aria-labelledby="qh-rh">
+      <h2 class="qh-hand-title" id="qh-rh">右手 · 寸关尺</h2>
+      <div class="qh-grid" id="qh-grid-R"></div>
+    </section>
+  </div>
+
+  <div class="viz-row text-small">
+    <span class="qh-key"><span class="qh-dot qh-dot-shi"></span>有 = 实 · 泻子穴</span>
+    <span class="qh-key"><span class="qh-dot qh-dot-xu"></span>无 = 虚 · 补母穴</span>
+    <span class="qh-key"><span class="qh-dot qh-dot-none"></span>未测</span>
+  </div>
+
+  <div id="qh-out"></div>
+
+  <h2>穴位图</h2>
+  <div class="qh-anat">
+    <figure class="qh-fig">
+      <svg id="qh-arm" viewBox="0 0 300 440" role="img" aria-labelledby="qh-arm-t">
+        <title id="qh-arm-t">上肢母子穴图</title>
+        <desc>上肢肘至指端的 12 个母子穴；本次选中的穴位高亮并标注名称。</desc>
+        <rect class="qh-limb" x="128" y="18" width="44" height="50" rx="15"></rect>
+        <rect class="qh-limb" x="124" y="62" width="52" height="212" rx="16"></rect>
+        <rect class="qh-limb" x="120" y="266" width="62" height="78" rx="14"></rect>
+        <rect class="qh-limb" x="104" y="284" width="17" height="50" rx="8" transform="rotate(-18 112 284)"></rect>
+        <rect class="qh-limb" x="122" y="338" width="12" height="62" rx="6"></rect>
+        <rect class="qh-limb" x="138" y="338" width="12" height="66" rx="6"></rect>
+        <rect class="qh-limb" x="154" y="338" width="12" height="58" rx="6"></rect>
+        <rect class="qh-limb" x="170" y="338" width="12" height="46" rx="6"></rect>
+        <line class="qh-guide" x1="116" y1="70" x2="186" y2="70"></line>
+        <line class="qh-guide" x1="114" y1="272" x2="188" y2="272"></line>
+        <line class="qh-guide" x1="116" y1="338" x2="186" y2="338"></line>
+        <text class="qh-guide-t" x="192" y="74">肘横纹</text>
+        <text class="qh-guide-t" x="192" y="276">腕横纹</text>
+        <text class="qh-guide-t" x="192" y="342">掌指关节</text>
+        <g id="qh-arm-pts"></g>
+      </svg>
+      <figcaption class="text-small text-muted">上肢 · 肘至指端</figcaption>
+    </figure>
+    <figure class="qh-fig">
+      <svg id="qh-leg" viewBox="0 0 300 440" role="img" aria-labelledby="qh-leg-t">
+        <title id="qh-leg-t">下肢母子穴图</title>
+        <desc>下肢膝至趾端的 12 个母子穴；本次选中的穴位高亮并标注名称。</desc>
+        <rect class="qh-limb" x="126" y="16" width="48" height="50" rx="16"></rect>
+        <rect class="qh-limb" x="128" y="58" width="46" height="248" rx="18"></rect>
+        <path class="qh-limb" d="M128,304 C160,304 186,316 190,340 C193,358 178,372 152,372 L110,372 C90,372 78,360 78,344 C78,326 96,304 128,304 Z"></path>
+        <line class="qh-guide" x1="120" y1="66" x2="182" y2="66"></line>
+        <line class="qh-guide" x1="122" y1="312" x2="186" y2="312"></line>
+        <text class="qh-guide-t" x="188" y="70">膝横纹</text>
+        <text class="qh-guide-t" x="190" y="316">踝横纹</text>
+        <g id="qh-leg-pts"></g>
+      </svg>
+      <figcaption class="text-small text-muted">下肢 · 膝至趾端</figcaption>
+    </figure>
+  </div>
+
+  <p class="text-small text-muted">养生外治参考，不构成诊断；针刺须由持证医师操作。</p>
+</div>
+<style>
+  #qh-md-root { display: grid; gap: 14px; }
+  #qh-md-root h1, #qh-md-root h2, #qh-md-root p { margin: 0; }
+  .qh-hands { display: grid; grid-template-columns: repeat(auto-fit, minmax(248px, 1fr)); gap: 14px; }
+  .qh-hand { display: grid; gap: 6px; align-content: start; }
+  .qh-hand-title { font-size: var(--font-size-h3); font-weight: var(--font-weight-medium); }
+  .qh-grid { display: grid; grid-template-columns: 2.6em 1fr 1fr; gap: 6px 8px; align-items: center; }
+  .qh-grid .qh-h { text-align: center; }
+  .qh-pos { color: var(--muted-foreground); font-size: var(--font-size-small); }
+  .qh-key { display: inline-flex; align-items: center; gap: 5px; }
+  .qh-dot { display: inline-block; width: 9px; height: 9px; border-radius: var(--radius-full); }
+  .qh-dot-shi { background: var(--viz-series-2); }
+  .qh-dot-xu { background: var(--viz-series-1); }
+  .qh-dot-none { border: 1px dashed var(--muted-foreground); }
+  .qh-shi { color: var(--viz-series-2); font-weight: var(--font-weight-medium); }
+  .qh-xu { color: var(--viz-series-1); font-weight: var(--font-weight-medium); }
+  .qh-none { color: var(--muted-foreground); }
+  .qh-anat { display: grid; grid-template-columns: repeat(auto-fit, minmax(228px, 1fr)); gap: 14px; }
+  .qh-fig { display: grid; gap: 4px; margin: 0; }
+  .qh-fig svg { width: 100%; height: auto; }
+  .qh-limb { fill: var(--muted); stroke: var(--border); stroke-width: 1; }
+  .qh-guide { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+  .qh-guide-t { fill: var(--muted-foreground); font-size: 11px; }
+  .qh-pt { fill: var(--muted-foreground); opacity: 0.42; }
+  .qh-mark { stroke: var(--background); stroke-width: 1.5; }
+  .qh-lbl { fill: var(--foreground); font-size: 11px; }
+  .qh-sum { display: flex; flex-wrap: wrap; gap: 10px; }
+  .qh-rx { max-height: none; overflow: visible; margin: 0; padding: 12px; white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--secondary); color: var(--secondary-foreground); font-family: var(--font-mono); font-size: var(--font-size-small); line-height: 1.6; }
+</style>
+<script>
+(function () {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var root = document.getElementById('qh-md-root');
+  if (!root) return;
+
+  var MER = {
+    '手厥阴心包经': ['心胸、上焦、上肢内侧中线', '胸闷心痛、心悸心烦、失眠多梦、肘臂挛急'],
+    '手少阴心经': ['心、胸、咽喉、目', '心悸怔忡、失眠健忘、心痛、手心热'],
+    '足少阳胆经': ['头两侧、耳、目、胁肋、下肢外侧', '偏头痛、耳鸣目眩、口苦、胁肋胀痛'],
+    '足厥阴肝经': ['胁肋、少腹、头目、巅顶、生殖器', '胁肋胀痛、烦躁易怒、眩晕、月经不调'],
+    '手少阳三焦经': ['耳、颊、咽喉、肩臂外侧', '耳鸣耳聋、咽喉肿痛、肩臂外侧痛、小便不利'],
+    '足少阴肾经': ['腰、膝、足、肾、生殖、咽喉', '腰膝酸软、夜尿频多、耳鸣、畏寒肢冷'],
+    '手阳明大肠经': ['头面、口齿、鼻、咽喉、大肠', '牙痛、咽喉肿痛、鼻塞、便秘'],
+    '手太阴肺经': ['肺、胸、咽喉、鼻、皮毛', '咳嗽气喘、胸闷、咽喉痛、易感冒'],
+    '足阳明胃经': ['头面、口齿、胃脘、腹部、下肢前外侧', '胃痛腹胀、呕吐、口臭、牙痛'],
+    '足太阴脾经': ['脾、腹、四肢肌肉、生殖', '腹胀便溏、食少乏力、水肿、月经不调'],
+    '手太阳小肠经': ['肩胛、颈项、耳、颊、小肠', '颈项强痛、肩胛痛、耳鸣、腹痛腹泻'],
+    '足太阳膀胱经': ['头项、背腰、下肢后侧、膀胱', '头痛项强、腰背痛、小便不利、下肢后侧痛']
+  };
+  var SHORT = {
+    '手厥阴心包经': '心包', '手少阴心经': '心', '足少阳胆经': '胆', '足厥阴肝经': '肝',
+    '手少阳三焦经': '三焦', '足少阴肾经': '肾', '手阳明大肠经': '大肠', '手太阴肺经': '肺',
+    '足阳明胃经': '胃', '足太阴脾经': '脾', '手太阳小肠经': '小肠', '足太阳膀胱经': '膀胱'
+  };
+
+  var RAW = [
+    ['左', '寸', '浅', '阳', '手厥阴心包经', '大陵', '中冲'],
+    ['左', '寸', '深', '阴', '手少阴心经', '神门', '少冲'],
+    ['左', '关', '浅', '阳', '足少阳胆经', '阳辅', '侠溪'],
+    ['左', '关', '深', '阴', '足厥阴肝经', '行间', '曲泉'],
+    ['左', '尺', '浅', '阳', '手少阳三焦经', '天井', '中渚'],
+    ['左', '尺', '深', '阴', '足少阴肾经', '涌泉', '复溜'],
+    ['右', '寸', '浅', '阳', '手阳明大肠经', '二间', '曲池'],
+    ['右', '寸', '深', '阴', '手太阴肺经', '尺泽', '太渊'],
+    ['右', '关', '浅', '阳', '足阳明胃经', '厉兑', '解溪'],
+    ['右', '关', '深', '阴', '足太阴脾经', '商丘', '大都'],
+    ['右', '尺', '浅', '阳', '手太阳小肠经', '小海', '后溪'],
+    ['右', '尺', '深', '阴', '足太阳膀胱经', '束骨', '至阴']
+  ];
+  var PULSE = RAW.map(function (a, i) {
+    return { key: 'p' + i, hand: a[0], pos: a[1], layer: a[2], yy: a[3], mer: a[4], zi: a[5], mu: a[6], state: null };
+  });
+
+  var ACU = {
+    '大陵': ['arm', 151, 276, '腕横纹中央，掌长肌腱与桡侧腕屈肌腱之间'],
+    '中冲': ['arm', 144, 400, '手中指尖端中央'],
+    '神门': ['arm', 176, 268, '腕横纹尺侧端，尺侧腕屈肌腱桡侧凹陷'],
+    '少冲': ['arm', 172, 380, '小指桡侧指甲角旁 0.1 寸'],
+    '阳辅': ['leg', 170, 208, '外踝尖上 4 寸，腓骨前缘'],
+    '侠溪': ['leg', 100, 346, '足背第 4、5 趾间，趾蹼缘后方'],
+    '行间': ['leg', 100, 326, '足背第 1、2 趾间，趾蹼缘后方'],
+    '曲泉': ['leg', 136, 66, '屈膝，腘横纹内侧端凹陷'],
+    '天井': ['arm', 152, 44, '肘尖直上 1 寸凹陷处'],
+    '中渚': ['arm', 166, 328, '手背第 4、5 掌骨间，掌指关节后方凹陷'],
+    '复溜': ['leg', 148, 254, '太溪直上 2 寸，跟腱前缘'],
+    '涌泉': ['leg', 134, 348, '足底，屈足卷趾时足心前 1/3 凹陷'],
+    '曲池': ['arm', 127, 74, '屈肘，肘横纹外侧端与肱骨外上髁连线中点'],
+    '二间': ['arm', 128, 330, '第 2 掌指关节桡侧前缘凹陷，赤白肉际'],
+    '太渊': ['arm', 127, 268, '腕掌侧横纹桡侧，桡动脉搏动处'],
+    '尺泽': ['arm', 142, 66, '肘横纹中，肱二头肌腱桡侧凹陷'],
+    '解溪': ['leg', 156, 320, '足背踝关节横纹中央凹陷'],
+    '厉兑': ['leg', 86, 330, '足第 2 趾外侧趾甲角旁 0.1 寸'],
+    '大都': ['leg', 120, 320, '足大趾内侧，第 1 跖趾关节前下方赤白肉际'],
+    '商丘': ['leg', 134, 314, '内踝前下方凹陷'],
+    '后溪': ['arm', 181, 350, '第 5 掌指关节尺侧后方，横纹头赤白肉际'],
+    '小海': ['arm', 176, 84, '肘内侧，尺骨鹰嘴与肱骨内上髁之间'],
+    '至阴': ['leg', 84, 350, '足小趾外侧趾甲角旁 0.1 寸'],
+    '束骨': ['leg', 116, 354, '第 5 跖趾关节后方，赤白肉际']
+  };
+  var ACU_NAMES = Object.keys(ACU);
+  var ACU_MER = {};
+  PULSE.forEach(function (p) { ACU_MER[p.mu] = p.mer; ACU_MER[p.zi] = p.mer; });
+  var SHU = {
+    '大陵': '输土', '中冲': '井木', '神门': '输土', '少冲': '井木', '阳辅': '经火', '侠溪': '荥水',
+    '行间': '荥火', '曲泉': '合水', '天井': '合土', '中渚': '输木', '涌泉': '井木', '复溜': '经金',
+    '二间': '荥水', '曲池': '合土', '尺泽': '合水', '太渊': '输土', '厉兑': '井金', '解溪': '经火',
+    '商丘': '经金', '大都': '荥火', '小海': '合土', '后溪': '输木', '束骨': '输木', '至阴': '井金'
+  };
+  var POSIDX = { '寸': 0, '关': 1, '尺': 2 };
+  var HANDIDX = { '左': 0, '右': 1 };
+  function byHandFoot(a, b) {
+    return (POSIDX[a.p.pos] - POSIDX[b.p.pos]) ||
+      (HANDIDX[a.p.hand] - HANDIDX[b.p.hand]) ||
+      (a.p.layer === '浅' ? -1 : 1);
+  }
+  function acuLine(a) {
+    var d = ACU[a.acu];
+    var isShi = a.role === 'shi';
+    return '  · ' + a.acu + '（' + a.p.mer + ' · ' + SHU[a.acu] + '）\n' +
+      '    定位：' + d[3] + '\n' +
+      (isShi
+        ? '    泻法：捻转幅度大、频率快、操作时间长，出针不按闭针孔（须持证医师）\n' +
+          '    非专业替代：拇指重按 30–60 秒至酸胀，或刮痧至出痧'
+        : '    补法：捻转幅度小、频率慢、操作时间短，出针后按闭针孔（须持证医师）\n' +
+          '    非专业替代：指腹轻揉 1–2 分钟，或温和灸 10–15 分钟');
+  }
+
+  function el(name, attrs) {
+    var n = document.createElementNS(NS, name);
+    for (var k in attrs) { if (Object.prototype.hasOwnProperty.call(attrs, k)) n.setAttribute(k, attrs[k]); }
+    return n;
+  }
+  function buildGrid(hand, host) {
+    host.textContent = '';
+    var head = document.createElement('div');
+    head.className = 'qh-h';
+    host.appendChild(head);
+    ['浅 · 阳', '深 · 阴'].forEach(function (t) {
+      var d = document.createElement('div');
+      d.className = 'qh-h text-small text-muted';
+      d.textContent = t;
+      host.appendChild(d);
+    });
+    ['寸', '关', '尺'].forEach(function (pos) {
+      var lab = document.createElement('div');
+      lab.className = 'qh-pos';
+      lab.textContent = pos;
+      host.appendChild(lab);
+      ['浅', '深'].forEach(function (layer) {
+        var p = PULSE.filter(function (q) {
+          return q.hand === hand && q.pos === pos && q.layer === layer;
+        })[0];
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn viz-tile';
+        b.dataset.k = p.key;
+        b.setAttribute('data-tooltip', p.hand + p.pos + '·' + p.layer + '（' + p.yy + '）' + p.mer);
+        b.addEventListener('click', function () {
+          p.state = p.state === null ? '有' : (p.state === '有' ? '无' : null);
+          update();
+        });
+        host.appendChild(b);
+      });
+    });
+  }
+
+  function updateTiles() {
+    var tiles = root.querySelectorAll('[data-k]');
+    for (var i = 0; i < tiles.length; i++) {
+      var b = tiles[i];
+      var p = PULSE.filter(function (q) { return q.key === b.dataset.k; })[0];
+      var span = document.createElement('span');
+      if (p.state === '有') { span.className = 'qh-shi'; span.textContent = '有'; }
+      else if (p.state === '无') { span.className = 'qh-xu'; span.textContent = '无'; }
+      else { span.className = 'qh-none'; span.textContent = '—'; }
+      b.textContent = '';
+      b.appendChild(span);
+      b.setAttribute('aria-pressed', p.state === null ? 'false' : 'true');
+      b.setAttribute('aria-label', p.hand + p.pos + p.layer + ' ' + p.mer + ' ' +
+        (p.state === '有' ? '有脉，实，泻 ' + p.zi
+          : p.state === '无' ? '无脉，虚，补 ' + p.mu : '未测'));
+    }
+  }
+
+  function activePoints() {
+    return PULSE.filter(function (p) { return p.state !== null; }).map(function (p) {
+      return { p: p, acu: p.state === '有' ? p.zi : p.mu, role: p.state === '有' ? 'shi' : 'xu' };
+    });
+  }
+
+  function placeLabel(boxes, x, y, text) {
+    var w = text.length * 12 + 4;
+    var right = x < 150;
+    var lx = x + (right ? 10 : -10);
+    var x1 = right ? lx : lx - w;
+    var offs = [0, -15, 15, -30, 30, -45, 45, -60, 60];
+    for (var i = 0; i < offs.length; i++) {
+      var ly = y + 4 + offs[i];
+      if (x1 < 2 || x1 + w > 298 || ly < 12 || ly > 436) continue;
+      var box = { x1: x1, y1: ly - 11, x2: x1 + w, y2: ly + 4 };
+      var hit = false;
+      for (var j = 0; j < boxes.length; j++) {
+        var b = boxes[j];
+        if (!(box.x2 < b.x1 || box.x1 > b.x2 || box.y2 < b.y1 || box.y1 > b.y2)) { hit = true; break; }
+      }
+      if (!hit) { boxes.push(box); return { x: lx, y: ly, anchor: right ? 'start' : 'end' }; }
+    }
+    var ly2 = y + 4;
+    boxes.push({ x1: x1, y1: ly2 - 11, x2: x1 + w, y2: ly2 + 4 });
+    return { x: lx, y: ly2, anchor: right ? 'start' : 'end' };
+  }
+
+  function drawLimb(limb, groupId, active) {
+    var g = document.getElementById(groupId);
+    if (!g) return;
+    g.textContent = '';
+    var boxes = [];
+    var hot = {};
+    active.forEach(function (a) { if (ACU[a.acu][0] === limb) hot[a.acu] = a.role; });
+
+    ACU_NAMES.forEach(function (name) {
+      var d = ACU[name];
+      if (d[0] !== limb || hot[name]) return;
+      var c = el('circle', { class: 'qh-pt', cx: d[1], cy: d[2], r: 2.6 });
+      c.setAttribute('data-tooltip', name + ' · ' + d[3]);
+      g.appendChild(c);
+    });
+
+    ACU_NAMES.forEach(function (name) {
+      if (!hot[name]) return;
+      var d = ACU[name];
+      var isShi = hot[name] === 'shi';
+      var c = el('circle', {
+        class: 'qh-mark', cx: d[1], cy: d[2], r: 5,
+        fill: isShi ? 'var(--viz-series-2)' : 'var(--viz-series-1)'
+      });
+      c.setAttribute('data-tooltip', (isShi ? '泻子穴' : '补母穴') + ' · ' + name +
+        '（' + SHORT[ACU_MER[name]] + '）· ' + d[3]);
+      g.appendChild(c);
+      var pos = placeLabel(boxes, d[1], d[2], name);
+      var t = el('text', { class: 'qh-lbl', x: pos.x, y: pos.y, 'text-anchor': pos.anchor });
+      t.textContent = name;
+      g.appendChild(t);
+    });
+  }
+  function recLine(hand) {
+    return hand + '手：' + ['寸', '关', '尺'].map(function (pos) {
+      var seg = ['浅', '深'].map(function (layer) {
+        var p = PULSE.filter(function (q) {
+          return q.hand === hand && q.pos === pos && q.layer === layer;
+        })[0];
+        return layer + (p.state === null ? '未测' : p.state);
+      }).join(' ');
+      return pos + ' ' + seg;
+    }).join('  ｜  ');
+  }
+
+  function buildRx(active) {
+    var shi = active.filter(function (a) { return a.role === 'shi'; }).sort(byHandFoot);
+    var xu = active.filter(function (a) { return a.role === 'xu'; }).sort(byHandFoot);
+    var total = active.length;
+    var L = [];
+    L.push('脉学学习记录工具 · 脉点判读处方');
+    L.push('记录时间：____ 年 __ 月 __ 日        姓名：____________');
+    L.push('');
+    L.push('【一】脉象记录（有＝搏动有力＝实；无＝摸不到＝虚）');
+    L.push('  ' + recLine('左'));
+    L.push('  ' + recLine('右'));
+    L.push('');
+    L.push('【二】经脉虚实');
+    L.push('  实（有脉，' + shi.length + ' 条）：' + (shi.length ? '' : '无'));
+    shi.forEach(function (a, i) {
+      L.push('    ' + (i + 1) + '. ' + a.p.hand + a.p.pos + '·' + a.p.layer + '（' + a.p.yy + '）  ' +
+        a.p.mer + ' → 实 → 泻 ' + a.acu);
+    });
+    L.push('  虚（无脉，' + xu.length + ' 条）：' + (xu.length ? '' : '无'));
+    xu.forEach(function (a, i) {
+      L.push('    ' + (i + 1) + '. ' + a.p.hand + a.p.pos + '·' + a.p.layer + '（' + a.p.yy + '）  ' +
+        a.p.mer + ' → 虚 → 补 ' + a.acu);
+    });
+    L.push('');
+    L.push('【三】取穴方案（虚则补其母 · 实则泻其子）');
+    L.push('');
+    L.push('  ▍实 · 泻子穴');
+    if (shi.length) { shi.forEach(function (a) { L.push(acuLine(a)); }); } else { L.push('    无'); }
+    L.push('');
+    L.push('  ▍虚 · 补母穴');
+    if (xu.length) { xu.forEach(function (a) { L.push(acuLine(a)); }); } else { L.push('    无'); }
+    L.push('');
+    L.push('【四】调理顺序');
+    L.push('  1. 先泻后补：先取全部泻穴（实），再取补穴（虚）。');
+    L.push('     虚象明显或体质虚弱者，可改为先补后泻，或分两次完成。');
+    L.push('  2. 组内按上焦 → 中焦 → 下焦（寸 → 关 → 尺）依次操作。');
+    L.push('  3. 同一条经脉只取 1 穴；多经异常可同时取穴，同名穴可取双侧。');
+    L.push('  4. 单次总穴数建议不超过 8 个；超过则按主诉分次完成。');
+    L.push('  本次次序：');
+    L.push('    泻：' + (shi.length ? shi.map(function (a) { return a.acu; }).join(' → ') : '无'));
+    L.push('    补：' + (xu.length ? xu.map(function (a) { return a.acu; }).join(' → ') : '无'));
+    if (total > 8) L.push('    ⚠ 本次共 ' + total + ' 穴，已超过 8 穴，建议分 2 次完成。');
+    L.push('');
+    L.push('【五】频次与复测');
+    L.push('  · 外治调理隔日或每周 2–3 次；针刺留针与疗程由医师决定。');
+    L.push('  · 每次调理前重摸 12 脉点，对比同一位置搏动强弱，作为调整依据。');
+    L.push('  · 脉点由实转平和、由无转有，即为方向对路。');
+    L.push('');
+    L.push('【六】安全提示');
+    L.push('  · 本结果为表格规则换算，属养生外治参考，不构成诊断或医嘱。');
+    L.push('  · 针刺须由持证医师操作；孕妇、出血倾向、严重心脑血管病、皮肤破损感染者不做针刺，慎用刮痧艾灸。');
+    L.push('  · 出现胸痛剧烈、意识改变、大出血、持续高热、剧烈腹痛等急症，立即就医。');
+    L.push('  · 不因本结果停用任何西药。');
+    L.push('');
+    return L.join('\n');
+  }
+
+  function copyRx(btn) {
+    var pre = document.getElementById('qh-rx-text');
+    if (!pre) return;
+    var txt = pre.textContent;
+    var reset = function () { btn.textContent = '复制处方'; };
+    var ok = function () { btn.textContent = '已复制'; window.setTimeout(reset, 1800); };
+    var manual = function () {
+      try {
+        var r = document.createRange();
+        r.selectNodeContents(pre);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      } catch (err) { /* 选区不可用时仍可手动选择 */ }
+      btn.textContent = '已选中，请按 Ctrl+C';
+      window.setTimeout(reset, 2600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(ok, manual);
+    } else {
+      manual();
+    }
+  }
+  function renderOut(active) {
+    active = active.slice().sort(byHandFoot);
+    var out = document.getElementById('qh-out');
+    out.textContent = '';
+    if (!active.length) {
+      var e = document.createElement('p');
+      e.className = 'qh-none';
+      e.textContent = '尚未选择脉点。点按上方格子后，这里显示病位与取穴。';
+      out.appendChild(e);
+      return;
+    }
+    var shi = active.filter(function (a) { return a.role === 'shi'; });
+    var xu = active.filter(function (a) { return a.role === 'xu'; });
+
+    var wrap = document.createElement('div');
+    wrap.className = 'qh-sum text-small';
+    var s1 = document.createElement('span');
+    s1.className = 'qh-key';
+    s1.innerHTML = '<span class="qh-dot qh-dot-shi"></span>';
+    s1.appendChild(document.createTextNode('实 ' + shi.length + ' 条 · 泻 ' +
+      (shi.length ? shi.map(function (a) { return a.acu; }).join('、') : '—')));
+    var s2 = document.createElement('span');
+    s2.className = 'qh-key';
+    s2.innerHTML = '<span class="qh-dot qh-dot-xu"></span>';
+    s2.appendChild(document.createTextNode('虚 ' + xu.length + ' 条 · 补 ' +
+      (xu.length ? xu.map(function (a) { return a.acu; }).join('、') : '—')));
+    wrap.appendChild(s1);
+    wrap.appendChild(s2);
+    out.appendChild(wrap);
+
+    var box = document.createElement('div');
+    box.className = 'table-responsive';
+    var tbl = document.createElement('table');
+    tbl.className = 'table table-sm';
+    tbl.innerHTML = '<thead><tr><th>脉点</th><th>经脉</th><th>虚实</th><th>病位区域</th><th>常见表现</th></tr></thead>';
+    var tb = document.createElement('tbody');
+    active.forEach(function (a) {
+      var tr = document.createElement('tr');
+      var isShi = a.role === 'shi';
+      tr.innerHTML =
+        '<td class="text-nowrap">' + a.p.hand + a.p.pos + '·' + a.p.layer + '</td>' +
+        '<td class="text-nowrap">' + a.p.mer + '</td>' +
+        '<td class="text-nowrap"><span class="' + (isShi ? 'qh-shi' : 'qh-xu') + '">' +
+          (isShi ? '实' : '虚') + ' · ' + (isShi ? '泻' : '补') + a.acu + '</span></td>' +
+        '<td>' + MER[a.p.mer][0] + '</td>' +
+        '<td>' + MER[a.p.mer][1] + '</td>';
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    box.appendChild(tbl);
+    out.appendChild(box);
+    var bar = document.createElement('div');
+    bar.className = 'viz-row';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-primary';
+    btn.textContent = '复制处方';
+    btn.addEventListener('click', function () { copyRx(btn); });
+    bar.appendChild(btn);
+    var hint = document.createElement('span');
+    hint.className = 'text-small text-muted';
+    hint.textContent = '含脉象记录、取穴定位、补泻手法与调理顺序';
+    bar.appendChild(hint);
+    out.appendChild(bar);
+
+    var pre = document.createElement('pre');
+    pre.className = 'qh-rx';
+    var code = document.createElement('code');
+    code.id = 'qh-rx-text';
+    code.textContent = buildRx(active);
+    pre.appendChild(code);
+    out.appendChild(pre);
+  }
+
+  function update() {
+    updateTiles();
+    var active = activePoints();
+    renderOut(active);
+    drawLimb('arm', 'qh-arm-pts', active);
+    drawLimb('leg', 'qh-leg-pts', active);
+  }
+
+  buildGrid('左', document.getElementById('qh-grid-L'));
+  buildGrid('右', document.getElementById('qh-grid-R'));
+  update();
+})();
+</script>

@@ -1,0 +1,5 @@
+interface:
+  display_name: "脉学学习记录工具"
+  short_description: "记录左右手寸关尺十二脉点的有无，自动判出经脉虚实、病位与母子穴（虚补母、实泻子）"
+  brand_color: "#8B5A2B"
+  default_prompt: "用 $maixue-xuexi-jilu-gongju 判读：左寸有 左关无 左尺有 右寸无 右关有 右尺无，给出疾病部位和针灸穴位。"
